@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15171d" />
+    <title>Game of Life</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="patterns.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>Game of Life</h1>
+      </header>
+
+      <section class="simulation" aria-label="Simulação do Game of Life">
+        <div class="canvas-frame">
+          <div id="screen-viewport" class="screen-viewport">
+            <div id="world-layer" class="world-layer">
+              <canvas id="life-canvas" aria-label="Grade interativa de células; clique ou arraste para desenhar" tabindex="0"></canvas>
+            </div>
+            <canvas id="guide-canvas" class="guide-canvas" aria-hidden="true"></canvas>
+            <div id="hover-cell" class="hover-cell" aria-hidden="true"></div>
+            <div class="canvas-overlay" aria-hidden="true"><span class="live-dot"></span><span id="state-label">PAUSADO</span></div>
+            <p id="error-message" class="error-message" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="primary-controls">
+            <button id="play-button" class="button button-primary" type="button" aria-label="Iniciar simulação"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Iniciar</span></button>
+            <button id="step-button" class="button" type="button" title="Avançar uma geração (N)">Passo</button>
+            <button id="random-button" class="button" type="button">Aleatório</button>
+            <button id="clear-button" class="button" type="button">Limpar</button>
+          </div>
+          <div class="view-controls" role="group" aria-label="Visualização">
+            <button id="mode-button" class="button" type="button" aria-pressed="false">Mover</button>
+            <button id="zoom-out-button" class="button zoom-button" type="button" aria-label="Diminuir zoom" disabled>−</button>
+            <output id="zoom-value">1×</output>
+            <button id="zoom-in-button" class="button zoom-button" type="button" aria-label="Aumentar zoom">+</button>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div><span>GERAÇÃO</span><strong id="generation-value">0</strong></div>
+            <div><span>VIVAS</span><strong id="population-value">0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="presets" aria-labelledby="presets-heading">
+        <div class="presets-heading">
+          <h2 id="presets-heading">Padrões</h2>
+        </div>
+        <div id="preset-grid" class="preset-grid"></div>
+      </section>
+
+      <section class="bottom-panel" aria-label="Configurações e instruções">
+        <div class="setting">
+          <div class="setting-heading"><label for="speed-range">Velocidade</label><output id="speed-output" for="speed-range">10 ger./s</output></div>
+          <input id="speed-range" type="range" min="1" max="30" value="10" />
+          <div class="range-labels"><span>1 ger./s</span><span>30 ger./s</span></div>
+        </div>
+        <div class="help">
+          <h2>Como funciona</h2>
+          <p>Clique ou arraste na grade para criar ou apagar células. Uma célula nasce com <strong>3 vizinhos</strong> e sobrevive com <strong>2 ou 3</strong>.</p>
+          <p class="shortcut">Atalhos: <kbd>Espaço</kbd> iniciar/pausar · <kbd>N</kbd> próximo passo</p>
+          <p class="shortcut">Amplie com <strong>− / +</strong> ou a roda do mouse. Ative <strong>Mover</strong> e arraste para deslocar.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
